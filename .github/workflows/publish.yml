@@ -1,0 +1,42 @@
+name: CI & Publish .NET SDK
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Pack NuGet package
+        run: dotnet pack Obziv.csproj -c Release -o ./nupkg
+      - name: NuGet Trusted Publishing login
+        id: nuget-login
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        uses: NuGet/login@v1
+        with:
+          user: kayprogrammer
+      - name: Publish to NuGet.org
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        env:
+          OIDC_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+          STATIC_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          API_KEY="${OIDC_KEY:-$STATIC_KEY}"
+          if [ -z "$API_KEY" ]; then
+            echo "NuGet Trusted Publishing policy not active yet and NUGET_API_KEY not set; skipping push."
+            exit 0
+          fi
+          dotnet nuget push ./nupkg/*.nupkg --api-key "$API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
