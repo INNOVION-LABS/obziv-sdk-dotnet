@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <PackageId>Obziv</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Obziv</Authors>
+    <Company>Obziv</Company>
+    <Description>Zero-dependency .NET 8 SDK for Obziv observability, ASP.NET Core tracing, and AI monitoring</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://docs.obziv.com/sdks/dotnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/INNOVION-LABS/obziv-sdk-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>
