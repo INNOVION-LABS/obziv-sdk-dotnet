@@ -21,14 +21,23 @@ Official zero-dependency .NET 8 SDK for [Obziv](https://obziv.com): ASP.NET Core
 - **Non-Blocking Async Batching**: Bounded in-memory queue with background flushing and graceful shutdown so telemetry never slows down user requests.
 - **Zero-Config Production Defaults**: Defaults to `https://ingest.obziv.com` and reads `OBZIV_API_KEY`, `OBZIV_SERVICE_NAME`, and `OBZIV_ENVIRONMENT` from environment variables.
 
+## Prerequisites: Get Your API Key
+
+Before installing, you need an Obziv project API key (`OBZIV_API_KEY`):
+
+1. Create a free account at [obziv.com/register](https://obziv.com/register) (or sign in at [obziv.com/login](https://obziv.com/login)).
+2. Create a project inside your workspace.
+3. Open **Project -> API Keys & Ingestion** and generate an API key (`obz_live_...`).
+4. Set `OBZIV_API_KEY` in your environment before starting your app.
+
 ## Installation
 
 ```bash
 # NuGet
-dotnet add package Obziv --version 0.1.0
+dotnet add package Obziv --version 0.1.1
 
-# Or reference the v0.1.0 source directly
-git clone --branch v0.1.0 https://github.com/INNOVION-LABS/obziv-sdk-dotnet.git
+# Or reference the v0.1.1 source directly
+git clone --branch v0.1.1 https://github.com/INNOVION-LABS/obziv-sdk-dotnet.git
 ```
 
 ## Quickstart (ASP.NET Core)

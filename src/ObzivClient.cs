@@ -50,7 +50,7 @@ public sealed class ObzivSpan
 /// </summary>
 public sealed class ObzivClient : IDisposable
 {
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
     public const string DefaultIngestUrl = "https://ingest.obziv.com";
 
     private static readonly HashSet<string> DefaultIgnorePaths = new(StringComparer.OrdinalIgnoreCase)
